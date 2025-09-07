@@ -1,10 +1,6 @@
-# Backend
-BACKEND Journey
+# Project---Grain-Silo-Inventory-management-APi
 
-# Projects :- 
-1.invontary-api
-
-Grain Silo Inventory Management API
+Grain Silo Inventory Management API is a ...
 A secure, production-ready RESTful API for managing an agricultural commodity inventory system. This project is built with Spring Boot and demonstrates a robust backend architecture with role-based access control, transactional business logic, and a clear separation of concerns.
 
 This API mirrors a core business problem in the supply chain and agriculture industry, focusing on the management and tracking of grain inventory across multiple storage silos. It serves as a comprehensive demonstration of backend development principles and practices.
@@ -40,6 +36,7 @@ API Testing   Postman
 Utilities     Lombok
 
 # 🚀 Getting Started
+
 Prerequisites
 Java JDK 17 or newer
 
@@ -74,7 +71,7 @@ java -jar target/inventory-api-*.jar
 
 The application will start on http://localhost:8080.
 
-🧪 API Usage with Postman
+# 🧪 API Usage with Postman
 The base URL for all endpoints is http://localhost:8080. All protected endpoints require a Bearer Token in the Authorization header.
 
 Step 1: Register Users
@@ -110,3 +107,26 @@ Body:
     "password": "password123"
 }
 
+# 🔀 API Endpoints
+The base URL for all endpoints is http://localhost:8080. All protected endpoints require a Bearer Token in the Authorization header.
+
+Authentication
+Method	Endpoint	Description
+POST	/api/v1/auth/register	Register a new user (ADMIN or OPERATOR).
+POST	/api/v1/auth/login	Log in to receive a JWT token.
+
+Silo Management
+Method	Endpoint	Required Role	Description
+POST	/api/v1/silos	ADMIN	Create a new silo.
+GET	/api/v1/silos	ADMIN	Get a list of all silos.
+
+Grain Management
+Method	Endpoint	Required Role	Description
+POST	/api/v1/grains	ADMIN	Create a new grain type.
+GET	/api/v1/grains	ADMIN	Get a list of all grain types.
+
+Transactions & Inventory
+Method	Endpoint	Required Role	Description
+POST	/api/v1/transactions/receive	OPERATOR	Record a new grain delivery to a silo.
+POST	/api/v1/transactions/ship	OPERATOR	Record a new grain shipment from a silo.
+GET	/api/v1/silos/{siloId}/inventory	ADMIN or OPERATOR	Get an inventory report for a specific silo.
